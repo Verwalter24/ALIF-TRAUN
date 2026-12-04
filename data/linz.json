@@ -15,26 +15,6 @@
   },
   "PrayerTimes": [
     {
-      "aksam": "16:23",
-      "date": "2026-11-24",
-      "gunes": "07:15",
-      "hDate": "1448-06-15",
-      "ikindi": "13:59",
-      "imsak": "05:32",
-      "ogle": "11:54",
-      "yatsi": "17:54"
-    },
-    {
-      "aksam": "16:22",
-      "date": "2026-11-25",
-      "gunes": "07:17",
-      "hDate": "1448-06-16",
-      "ikindi": "13:59",
-      "imsak": "05:33",
-      "ogle": "11:54",
-      "yatsi": "17:54"
-    },
-    {
       "aksam": "16:21",
       "date": "2026-11-26",
       "gunes": "07:18",
@@ -75,23 +55,23 @@
       "yatsi": "17:52"
     },
     {
-      "date": "2026-11-30",
-      "hDate": "1448-06-21",
-      "imsak": "05:38",
-      "gunes": "07:24",
-      "ogle": "11:56",
-      "ikindi": "13:56",
       "aksam": "16:18",
+      "date": "2026-11-30",
+      "gunes": "07:24",
+      "hDate": "1448-06-21",
+      "ikindi": "13:56",
+      "imsak": "05:38",
+      "ogle": "11:56",
       "yatsi": "17:51"
     },
     {
-      "date": "2026-12-01",
-      "hDate": "1448-06-22",
-      "imsak": "05:39",
-      "gunes": "07:25",
-      "ogle": "11:56",
-      "ikindi": "13:56",
       "aksam": "16:18",
+      "date": "2026-12-01",
+      "gunes": "07:25",
+      "hDate": "1448-06-22",
+      "ikindi": "13:56",
+      "imsak": "05:39",
+      "ogle": "11:56",
       "yatsi": "17:51"
     },
     {
@@ -383,12 +363,32 @@
       "ikindi": "14:03",
       "aksam": "16:23",
       "yatsi": "17:58"
+    },
+    {
+      "date": "2026-12-31",
+      "hDate": "1448-07-22",
+      "imsak": "05:59",
+      "gunes": "07:47",
+      "ogle": "12:10",
+      "ikindi": "14:04",
+      "aksam": "16:24",
+      "yatsi": "17:59"
+    },
+    {
+      "date": "2027-01-01",
+      "hDate": "1448-07-23",
+      "imsak": "05:59",
+      "gunes": "07:47",
+      "ogle": "12:11",
+      "ikindi": "14:04",
+      "aksam": "16:25",
+      "yatsi": "18:00"
     }
   ],
   "_alif": {
     "sourceUrl": "https://namazvakitleri.com.tr/sehir/1480/linz-namaz-vakitleri",
     "sourceApi": "https://nv-api.com/getTimes/1480",
-    "fetchedAt": "2026-12-03T11:30:56.338893+00:00",
+    "fetchedAt": "2026-12-04T07:53:06.900877+00:00",
     "timeZone": "Europe/Vienna"
   }
 }
