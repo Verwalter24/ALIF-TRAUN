@@ -15,63 +15,43 @@
   },
   "PrayerTimes": [
     {
-      "aksam": "16:16",
-      "date": "2026-12-06",
-      "gunes": "07:31",
-      "hDate": "1448-06-27",
-      "ikindi": "13:55",
-      "imsak": "05:44",
-      "ogle": "11:58",
-      "yatsi": "17:50"
-    },
-    {
-      "aksam": "16:15",
-      "date": "2026-12-07",
-      "gunes": "07:32",
-      "hDate": "1448-06-28",
-      "ikindi": "13:55",
-      "imsak": "05:45",
-      "ogle": "11:59",
-      "yatsi": "17:50"
-    },
-    {
-      "aksam": "16:15",
       "date": "2026-12-08",
-      "gunes": "07:33",
       "hDate": "1448-06-29",
-      "ikindi": "13:55",
       "imsak": "05:46",
+      "gunes": "07:33",
       "ogle": "11:59",
+      "ikindi": "13:55",
+      "aksam": "16:15",
       "yatsi": "17:50"
     },
     {
-      "aksam": "16:15",
       "date": "2026-12-09",
-      "gunes": "07:34",
       "hDate": "1448-06-30",
-      "ikindi": "13:55",
       "imsak": "05:47",
+      "gunes": "07:34",
       "ogle": "12:00",
+      "ikindi": "13:55",
+      "aksam": "16:15",
       "yatsi": "17:49"
     },
     {
-      "aksam": "16:15",
       "date": "2026-12-10",
-      "gunes": "07:35",
       "hDate": "1448-07-01",
-      "ikindi": "13:54",
       "imsak": "05:48",
+      "gunes": "07:35",
       "ogle": "12:00",
+      "ikindi": "13:54",
+      "aksam": "16:15",
       "yatsi": "17:50"
     },
     {
-      "aksam": "16:15",
       "date": "2026-12-11",
-      "gunes": "07:36",
       "hDate": "1448-07-02",
-      "ikindi": "13:55",
       "imsak": "05:49",
+      "gunes": "07:36",
       "ogle": "12:01",
+      "ikindi": "13:55",
+      "aksam": "16:15",
       "yatsi": "17:50"
     },
     {
@@ -383,12 +363,32 @@
       "ikindi": "14:14",
       "aksam": "16:36",
       "yatsi": "18:09"
+    },
+    {
+      "date": "2027-01-12",
+      "hDate": "1448-08-04",
+      "imsak": "05:58",
+      "gunes": "07:44",
+      "ogle": "12:16",
+      "ikindi": "14:15",
+      "aksam": "16:37",
+      "yatsi": "18:10"
+    },
+    {
+      "date": "2027-01-13",
+      "hDate": "1448-08-05",
+      "imsak": "05:58",
+      "gunes": "07:43",
+      "ogle": "12:16",
+      "ikindi": "14:17",
+      "aksam": "16:39",
+      "yatsi": "18:11"
     }
   ],
   "_alif": {
     "sourceUrl": "https://namazvakitleri.com.tr/sehir/1480/linz-namaz-vakitleri",
     "sourceApi": "https://nv-api.com/getTimes/1480",
-    "fetchedAt": "2026-12-14T05:01:57.953489+00:00",
+    "fetchedAt": "2026-12-14T22:32:25.417270+00:00",
     "timeZone": "Europe/Vienna"
   }
 }
