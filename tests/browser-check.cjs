@@ -153,6 +153,7 @@ async function verifyGeometry(page, width, height, label) {
   watch(offline); await freeze(offline);
   let calls = 0;
   await offline.route(C.DATA_URL, route => { calls++; return calls === 1 ? route.abort() : route.fulfill({ json: snapshot }); });
+  await offline.route(base + '/data/traun.json', route => route.fulfill({ json: snapshot }));
   await offline.goto(base);
   await offline.waitForFunction(() => document.querySelector('#display-status').textContent.includes('Kaydedilmiş'));
   assert.equal(await offline.locator('.prayer-time').first().innerText(), '05:33');

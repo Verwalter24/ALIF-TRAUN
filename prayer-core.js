@@ -3,7 +3,7 @@
   const TIME_ZONE = 'Europe/Vienna';
   const SOURCE_URL = 'https://www.igmg.org/tr/namaz-takvimi/';
   const API_URL = 'https://www.igmg.org/wp-json/igmg-gebetszeiten/v1/times?city=32&lang=tr';
-  const DATA_URL = 'https://raw.githubusercontent.com/simsek6981/ALIF-TRAUN/prayer-data/data/traun.json';
+  const DATA_URL = 'https://raw.githubusercontent.com/Verwalter24/ALIF-TRAUN/prayer-data/data/traun.json';
   const PRAYERS = [
     { key: 'imsak', name: 'İmsak', de: 'Morgendämmerung' },
     { key: 'gunes', name: 'Güneş', de: 'Sonnenaufgang', sunrise: true },
