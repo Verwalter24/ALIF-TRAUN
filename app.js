@@ -2,7 +2,7 @@
   'use strict';
   const C = window.PrayerCore;
   const $ = id => document.getElementById(id);
-  const CACHE_KEY = 'alif-traun-linz-v1';
+  const CACHE_KEY = 'alif-traun-igmg-v1';
   const REFRESH_MS = 15 * 60 * 1000;
   const ui = {};
   ['times', 'miladi', 'hicri', 'clock-main', 'clock-seconds', 'clock', 'next-name', 'next-detail',
@@ -73,7 +73,7 @@
     calendarDirty = true;
     ui.times.setAttribute('aria-busy', 'false');
     if (!row && rows.length) status('Bugünün vakitleri bekleniyor', 'Bugüne ait doğrulanmış vakit yok. Kaynağı kontrol edin; eski günün saatleri gösterilmiyor.', true);
-    else if (row && sourceFailed) status('Kaydedilmiş vakitler · ' + shortDateFormatter.format(now), 'Kaynağa ulaşılamadı. Yalnızca bugünün tarihine ait kayıtlı Linz vakitleri gösteriliyor.', true);
+    else if (row && sourceFailed) status('Kaydedilmiş vakitler · ' + shortDateFormatter.format(now), 'Kaynağa ulaşılamadı. Yalnızca bugünün tarihine ait kayıtlı Traun vakitleri gösteriliyor.', true);
   }
   function accept(data) {
     const validated = C.normalize(data);
@@ -115,7 +115,7 @@
     lastAttempt = Date.now();
     nextAttempt = lastAttempt + REFRESH_MS;
     ui['refresh-button'].disabled = true;
-    if (!hasToday()) status('Vakitler yükleniyor…', 'Linz kaynağı kontrol ediliyor.', false);
+    if (!hasToday()) status('Vakitler yükleniyor…', 'Traun kaynağı kontrol ediliyor.', false);
     try {
       const data = await fetchJSON(C.DATA_URL);
       accept(data);
@@ -127,12 +127,12 @@
       const stale = !known || Date.now() - sourceCheck.getTime() > 6 * 60 * 60 * 1000;
       const p = known ? C.parts(sourceCheck) : null;
       const checked = known ? shortDateFormatter.format(sourceCheck) + ' ' + p.hour + ':' + p.minute : '—';
-      status(stale ? 'Kaydedilmiş kaynak verisi' : '', 'Quellenstand / Kaynak kontrolü: ' + checked + '. Linz · Diyanet. Vakitler değişiklik yapılmadan alınır.', stale);
+      status(stale ? 'Kaydedilmiş kaynak verisi' : '', 'Quellenstand / Kaynak kontrolü: ' + checked + '. Traun · IGMG. Vakitler değişiklik yapılmadan alınır.', stale);
       nextAttempt = Date.now() + REFRESH_MS;
     } catch (error) {
       sourceFailed = true;
       if (!hasToday()) {
-        try { accept(await fetchJSON('./data/linz.json')); } catch { /* Expired or invalid data is never displayed. */ }
+        try { accept(await fetchJSON('./data/traun.json')); } catch { /* Expired or invalid data is never displayed. */ }
       }
       if (hasToday()) {
         status('Kaydedilmiş vakitler · ' + shortDateFormatter.format(new Date()), 'Kaynağa ulaşılamadı; sadece bugünün tarihine ait kayıtlı vakitler gösteriliyor. Bağlantı otomatik tekrar denenecek.', true);
@@ -142,7 +142,7 @@
       }
       failures++;
       nextAttempt = Date.now() + Math.min(30000 * Math.pow(2, failures - 1), REFRESH_MS);
-      console.warn('Linz prayer refresh failed:', error.message);
+      console.warn('Traun prayer refresh failed:', error.message);
     } finally {
       inFlight = false;
       ui['refresh-button'].disabled = false;

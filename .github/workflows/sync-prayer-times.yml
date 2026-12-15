@@ -1,4 +1,4 @@
-name: Update Linz prayer times
+name: Update prayer times
 on:
   schedule:
     - cron: '17 * * * *'
@@ -11,7 +11,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: linz-prayer-data
+  group: prayer-data
   cancel-in-progress: false
 jobs:
   update:
@@ -26,15 +26,15 @@ jobs:
         with:
           ref: prayer-data
           path: prayer-data
-      - name: Fetch and validate the original Linz times
-        run: python3 source/scripts/sync-prayer-times.py --output prayer-data/data/linz.json
+      - name: Fetch and validate the IGMG Traun times
+        run: python3 source/scripts/sync-prayer-times.py --output prayer-data/data/traun.json
       - name: Publish source data
         working-directory: prayer-data
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/linz.json
+          git add data/traun.json
           if ! git diff --cached --quiet; then
-            git commit -m 'Update unchanged Linz prayer times from original source'
+            git commit -m 'Update unchanged Traun prayer times from IGMG'
             git push origin HEAD:prayer-data
           fi

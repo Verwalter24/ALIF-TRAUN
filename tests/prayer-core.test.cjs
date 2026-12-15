@@ -1,7 +1,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const C = require('../prayer-core.js');
-const snapshot = require('../data/linz.json');
+const snapshot = require('./fixture.json');
 const rows = C.normalize(snapshot);
 
 test('all source times are kept exactly, without minute adjustments', () => {

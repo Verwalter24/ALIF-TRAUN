@@ -1,4 +1,4 @@
-"""Fetch the exact Linz source payload; never calculate or offset prayer times."""
+"""Fetch the exact IGMG times for Traun; never calculate or offset prayer times."""
 import argparse
 import json
 import re
@@ -8,14 +8,46 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
-API = 'https://nv-api.com/getTimes/1480'
-PAGE = 'https://namazvakitleri.com.tr/sehir/1480/linz-namaz-vakitleri'
-KEYS = ('imsak', 'gunes', 'ogle', 'ikindi', 'aksam', 'yatsi')
+CITY = 32  # Traun
+API = f'https://www.igmg.org/wp-json/igmg-gebetszeiten/v1/month?city={CITY}&lang=tr&month='
+PAGE = 'https://www.igmg.org/tr/namaz-takvimi/'
+HIJRI_API = 'https://nv-api.com/getTimes/1480'  # IGMG has no Hijri date; only hDate is read from here
+SOURCE_KEYS = {'imsak': 'fajr', 'gunes': 'sunrise', 'ogle': 'dhuhr', 'ikindi': 'asr', 'aksam': 'maghrib', 'yatsi': 'ishaa'}
+KEYS = tuple(SOURCE_KEYS)
+
+
+def get_json(url):
+    request = Request(url, headers={'User-Agent': 'ALIF-Traun-PrayerTimes/1.0', 'Accept': 'application/json'})
+    with urlopen(request, timeout=30) as response:
+        return json.load(response)
+
+
+def fetch():
+    this_month = datetime.now(ZoneInfo('Europe/Vienna')).date().replace(day=1)
+    next_month = (this_month + timedelta(days=32)).replace(day=1)
+    rows = []
+    for month in (this_month, next_month):
+        source = get_json(API + month.strftime('%Y-%m'))
+        if source['city']['id'] != CITY:
+            raise ValueError('Source returned another city')
+        rows += [{'date': day['date'], **{key: day['times'][name] for key, name in SOURCE_KEYS.items()}} for day in source['days']]
+    return {'CityInfo': {'id': str(CITY), 'name': 'Traun'}, 'Info': {'Status': 'Success'}, 'PrayerTimes': rows}
+
+
+def add_hijri(rows):
+    try:
+        hijri = {row['date']: row['hDate'] for row in get_json(HIJRI_API)['PrayerTimes']}
+    except Exception as error:
+        print('Hijri dates unavailable:', error)
+        return
+    for row in rows:
+        if row['date'] in hijri:
+            row['hDate'] = hijri[row['date']]
 
 
 def validate(payload):
-    if str(payload.get('CityInfo', {}).get('id')) != '1480' or payload.get('Info', {}).get('Status') != 'Success':
-        raise ValueError('Source did not return successful Linz data')
+    if str(payload.get('CityInfo', {}).get('id')) != str(CITY) or payload.get('Info', {}).get('Status') != 'Success':
+        raise ValueError('Source did not return successful Traun data')
     rows = payload.get('PrayerTimes')
     if not isinstance(rows, list) or not rows:
         raise ValueError('Empty prayer calendar')
@@ -42,19 +74,18 @@ def validate(payload):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--output', default='data/linz.json')
+    parser.add_argument('--output', default='data/traun.json')
     args = parser.parse_args()
     for attempt in range(3):
         try:
-            request = Request(API, headers={'User-Agent': 'ALIF-Traun-PrayerTimes/1.0', 'Accept': 'application/json'})
-            with urlopen(request, timeout=30) as response:
-                payload = json.load(response)
+            payload = fetch()
             validate(payload)
             break
         except Exception:
             if attempt == 2:
                 raise
             time.sleep(2 * (attempt + 1))
+    add_hijri(payload['PrayerTimes'])
     payload['_alif'] = {
         'sourceUrl': PAGE,
         'sourceApi': API,
@@ -68,7 +99,7 @@ def main():
     temporary.replace(output)
     today = datetime.now(ZoneInfo('Europe/Vienna')).date().isoformat()
     row = next(row for row in payload['PrayerTimes'] if row['date'] == today)
-    print('Linz source synchronized:', today, ', '.join(f'{key}={row[key]}' for key in KEYS))
+    print('IGMG Traun source synchronized:', today, ', '.join(f'{key}={row[key]}' for key in KEYS))
 
 
 if __name__ == '__main__':

@@ -1,9 +1,9 @@
 (function (root) {
   'use strict';
   const TIME_ZONE = 'Europe/Vienna';
-  const SOURCE_URL = 'https://namazvakitleri.com.tr/sehir/1480/linz-namaz-vakitleri';
-  const API_URL = 'https://nv-api.com/getTimes/1480';
-  const DATA_URL = 'https://raw.githubusercontent.com/simsek6981/ALIF-TRAUN/prayer-data/data/linz.json';
+  const SOURCE_URL = 'https://www.igmg.org/tr/namaz-takvimi/';
+  const API_URL = 'https://www.igmg.org/wp-json/igmg-gebetszeiten/v1/times?city=32&lang=tr';
+  const DATA_URL = 'https://raw.githubusercontent.com/simsek6981/ALIF-TRAUN/prayer-data/data/traun.json';
   const PRAYERS = [
     { key: 'imsak', name: 'İmsak', de: 'Morgendämmerung' },
     { key: 'gunes', name: 'Güneş', de: 'Sonnenaufgang', sunrise: true },
@@ -30,8 +30,8 @@
     return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
   }
   function normalize(payload) {
-    if (!payload || String(payload.CityInfo?.id) !== '1480' || payload.Info?.Status !== 'Success' || !Array.isArray(payload.PrayerTimes) || !payload.PrayerTimes.length) {
-      throw new Error('Invalid Linz prayer time response');
+    if (!payload || String(payload.CityInfo?.id) !== '32' || payload.Info?.Status !== 'Success' || !Array.isArray(payload.PrayerTimes) || !payload.PrayerTimes.length) {
+      throw new Error('Invalid Traun prayer time response');
     }
     const seen = new Set();
     const rows = payload.PrayerTimes.map(row => {
