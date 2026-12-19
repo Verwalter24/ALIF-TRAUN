@@ -606,7 +606,7 @@
   "_alif": {
     "sourceUrl": "https://www.igmg.org/tr/namaz-takvimi/",
     "sourceApi": "https://www.igmg.org/wp-json/igmg-gebetszeiten/v1/month?city=32&lang=tr&month=",
-    "fetchedAt": "2026-12-19T01:15:34.731481+00:00",
+    "fetchedAt": "2026-12-19T06:15:19.788299+00:00",
     "timeZone": "Europe/Vienna"
   }
 }
