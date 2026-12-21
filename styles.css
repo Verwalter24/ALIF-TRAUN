@@ -1,6 +1,6 @@
 :root {
-  color-scheme: light; --ink: #0b182a; --muted: #42536a; --blue: #124e87;
-  --line: #c8d4e1; --next: #eef4fb; --edge: clamp(12px, 2.6vw, 40px);
+  color-scheme: light; --ink: #0b182a; --muted: #42536a; --blue: #1d5566; --gold: #b08d57; /* petrol and gold of the mosque carpet */
+  --line: #c8d4e1; --next: #e3eff0; --edge: clamp(12px, 2.6vw, 40px);
   font-family: Arial, "Helvetica Neue", sans-serif;
 }
 * { box-sizing: border-box; }
@@ -17,18 +17,19 @@ button:focus-visible, a:focus-visible, .table-scroll:focus-visible { outline: 3p
 .masthead { min-width: 0; }
 .identity-row { display: flex; align-items: center; justify-content: space-between; gap: 2vw; }
 .brand-logo { display: block; width: min(54vw, 560px); height: auto; aspect-ratio: 5 / 1; object-fit: contain; flex-shrink: 0; }
-h1 { font-size: clamp(20px, 4.8vw, 58px); line-height: 1.06; font-weight: 800; letter-spacing: -.025em; white-space: nowrap; }
+h1 { font-size: clamp(20px, 4.6vw, 58px); line-height: 1.06; font-weight: 800; letter-spacing: -.025em; white-space: nowrap; }
 .date-row { margin-top: clamp(8px, 1vh, 20px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 16px; }
 .clock-block { margin-left: auto; }
-.date { font-size: clamp(13px, 2.8vw, 40px); line-height: 1.15; font-weight: 600; min-width: 0; }
+.date { display: flex; flex-direction: column; font-size: clamp(15px, 4vw, 56px); line-height: 1.15; font-weight: 700; min-width: 0; }
+.location { font-size: .72em; }
 .location { color: var(--blue); }
-.date-divider { margin: 0 .35em; }
+.date-divider { display: none; }
 .clock-block { display: flex; align-items: baseline; gap: .55em; white-space: nowrap; }
 .clock-label { font-size: clamp(12px, 2.6vw, 30px); color: var(--muted); }
 #clock { font-size: clamp(66px, 17.25vw, 225px); font-weight: 750; line-height: 1; letter-spacing: -.025em; }
 .seconds { font-size: .48em; letter-spacing: 0; color: var(--muted); }
 .prayer-section { min-height: 0; min-width: 0; }
-.times-grid { height: 100%; display: grid; grid-template-rows: repeat(6, minmax(0, 1fr)); border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); }
+.times-grid { height: 100%; display: grid; grid-template-rows: repeat(6, minmax(0, 1fr)); border-top: 6px double var(--gold); border-bottom: 6px double var(--gold); }
 .prayer-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: clamp(8px, 2vw, 32px); min-width: 0; min-height: 0; padding: clamp(4px, .6vh, 14px) clamp(8px, 1.8vw, 28px); border-bottom: 2px solid var(--line); border-left: 6px solid transparent; container-type: size; }
 .prayer-card:last-child { border-bottom: 0; }
 .prayer-name { font-size: clamp(23px, min(7.5vw, 5vh), 100px); font-weight: 750; line-height: 1; }
@@ -39,12 +40,20 @@ h1 { font-size: clamp(20px, 4.8vw, 58px); line-height: 1.06; font-weight: 800; l
   .prayer-name { font-size: min(45cqh, 9cqw, 100px); }
 }
 .prayer-card.next { background: var(--next); border-left-color: var(--blue); }
-.next-panel { display: flex; align-items: center; justify-content: space-between; gap: 2vw; padding: clamp(6px, .7vh, 16px) 1vw; min-width: 0; }
-.next-copy { min-width: 0; }
+.next-panel { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 2vw; padding: clamp(6px, .7vh, 16px) 1vw; min-width: 0; }
+/* Both labels share the top row, so "Sonraki namaz" may run into the empty middle on one line. */
+.next-copy, .countdown-block { display: contents; }
+.next-label { grid-area: 1 / 1; white-space: nowrap; align-self: end; }
+#next-name { grid-area: 2 / 1; align-self: end; min-width: 0; }
+#next-detail { grid-area: 3 / 1; align-self: start; }
+.countdown-label { grid-area: 1 / 2; text-align: right; align-self: end; }
+#countdown { grid-area: 2 / 2 / 4; justify-self: end; align-self: center; }
+.next-panel { background: var(--blue); color: #fff; border-radius: 8px; padding-inline: clamp(10px, 2vw, 28px); }
+.next-panel .next-label, .next-panel .countdown-label, .next-panel #next-detail, .next-panel .seconds { color: #d9e8ea; }
 .next-label, .countdown-label { color: var(--muted); font-size: clamp(12px, 2.8vw, 34px); line-height: 1.1; font-weight: 600; }
+.next-panel .next-label { font-size: clamp(18px, 4.2vw, 51px); } /* 1.5x the 'Kalan süre' label */
 #next-name { font-size: clamp(28px, 6.5vw, 84px); font-weight: 800; line-height: 1.15; margin-top: .08em; }
 #next-detail { font-size: clamp(12px, 2.8vw, 34px); color: var(--muted); margin-top: .16em; line-height: 1.15; }
-.countdown-block { text-align: right; flex-shrink: 0; }
 .countdown-label { display: block; margin-bottom: .2em; }
 #countdown { display: block; font-size: clamp(72px, 18vw, 234px); font-weight: 800; line-height: 1; letter-spacing: -.035em; white-space: nowrap; }
 .display-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-width: 0; font-size: clamp(11px, 1.8vw, 22px); line-height: 1.1; }
@@ -72,24 +81,24 @@ tr.today { background: var(--next); font-weight: 700; }
 .skip-link:focus { position: fixed; top: 8px; left: 8px; padding: 12px; background: #fff; z-index: 20; }
 .noscript-notice { position: fixed; inset: auto 12px 12px; background: white; border: 2px solid #8a2d18; padding: 20px; z-index: 10; }
 @media (max-width: 600px) {
-  .date-row { gap: 8px; } .date { font-size: clamp(11px, 2.9vw, 17px); } .clock-label { display: none; }
-  .display-shell { gap: 8px; } .brand-logo { width: 56vw; } h1 { font-size: 4.8vw; }
+  .date-row { gap: 8px; } .date { font-size: clamp(14px, 4.4vw, 24px); } .clock-label { display: none; }
+  .display-shell { gap: 8px; } .brand-logo { width: 52vw; } h1 { font-size: 4.6vw; }
   .prayer-card { border-left-width: 4px; padding-left: 8px; padding-right: 8px; }
-  .next-label, .countdown-label { font-size: 12px; } #next-name { font-size: clamp(23px, 6vw, 34px); }
+  .next-label, .countdown-label { font-size: 12px; } .next-panel .next-label { font-size: 18px; } #next-name { font-size: clamp(23px, 6vw, 34px); }
   #next-detail { font-size: 12px; } #countdown { font-size: clamp(60px, 16.5vw, 90px); }
   .display-footer { font-size: 11px; } .controls { gap: 6px; }
 }
 @media (orientation: landscape) {
   .brand-logo { width: min(40vw, 560px); } h1 { font-size: clamp(22px, 4vh, 52px); }
-  .date-row { margin-top: .7vh; } .date { font-size: clamp(13px, 2.4vh, 30px); }
+  .date-row { margin-top: .7vh; } .date { font-size: clamp(15px, 3.4vh, 42px); }
   #clock { font-size: clamp(40px, 8.5vh, 110px); } .clock-label { font-size: clamp(12px, 1.7vh, 20px); }
-  .next-label, .countdown-label { font-size: clamp(11px, 2vh, 24px); }
+  .next-label, .countdown-label { font-size: clamp(11px, 2vh, 24px); } .next-panel .next-label { font-size: clamp(16px, 3vh, 36px); }
   #next-name { font-size: clamp(22px, 4vh, 48px); } #next-detail { font-size: clamp(11px, 2vh, 24px); }
   #countdown { font-size: clamp(40px, 8.5vh, 110px); } .display-footer { font-size: clamp(11px, 1.7vh, 20px); }
 }
 @media (max-height: 500px) {
   .display-shell { --edge: 8px; gap: 3px; } .brand-logo { width: min(31vw, 290px); }
-  .identity-row h1 { font-size: 20px; } .date-row { margin-top: 3px; } .date { font-size: 11px; }
+  .identity-row h1 { font-size: 20px; } .date-row { margin-top: 3px; } .date { flex-direction: row; gap: .35em; font-size: 13px; } .location { font-size: 1em; }
   #clock { font-size: 45px; } .prayer-card { padding-top: 2px; padding-bottom: 2px; border-bottom-width: 1px; }
   #next-name { font-size: 20px; } #next-detail { display: none; } #countdown { font-size: 48px; }
   .next-panel { padding: 3px; } .controls button { padding: 3px 5px; }
