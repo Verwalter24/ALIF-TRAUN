@@ -131,8 +131,7 @@
       "ogle": "12:02",
       "ikindi": "13:56",
       "aksam": "16:16",
-      "yatsi": "17:51",
-      "hDate": "1448-07-05"
+      "yatsi": "17:51"
     },
     {
       "date": "2026-12-15",
@@ -141,8 +140,7 @@
       "ogle": "12:03",
       "ikindi": "13:56",
       "aksam": "16:16",
-      "yatsi": "17:51",
-      "hDate": "1448-07-06"
+      "yatsi": "17:51"
     },
     {
       "date": "2026-12-16",
@@ -151,8 +149,7 @@
       "ogle": "12:03",
       "ikindi": "13:56",
       "aksam": "16:16",
-      "yatsi": "17:51",
-      "hDate": "1448-07-07"
+      "yatsi": "17:51"
     },
     {
       "date": "2026-12-17",
@@ -501,7 +498,8 @@
       "ogle": "12:19",
       "ikindi": "14:26",
       "aksam": "16:49",
-      "yatsi": "18:20"
+      "yatsi": "18:20",
+      "hDate": "1448-08-12"
     },
     {
       "date": "2027-01-21",
@@ -510,7 +508,8 @@
       "ogle": "12:19",
       "ikindi": "14:27",
       "aksam": "16:51",
-      "yatsi": "18:22"
+      "yatsi": "18:22",
+      "hDate": "1448-08-13"
     },
     {
       "date": "2027-01-22",
@@ -519,7 +518,8 @@
       "ogle": "12:19",
       "ikindi": "14:28",
       "aksam": "16:52",
-      "yatsi": "18:23"
+      "yatsi": "18:23",
+      "hDate": "1448-08-14"
     },
     {
       "date": "2027-01-23",
@@ -606,7 +606,7 @@
   "_alif": {
     "sourceUrl": "https://www.igmg.org/tr/namaz-takvimi/",
     "sourceApi": "https://www.igmg.org/wp-json/igmg-gebetszeiten/v1/month?city=32&lang=tr&month=",
-    "fetchedAt": "2026-12-24T07:24:34.635415+00:00",
+    "fetchedAt": "2026-12-24T15:41:01.667610+00:00",
     "timeZone": "Europe/Vienna"
   }
 }
