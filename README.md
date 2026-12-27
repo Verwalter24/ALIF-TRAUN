@@ -4,7 +4,7 @@ Responsive Gebetszeitenanzeige für Handy, Tablet und Moschee-Bildschirm. Die Se
 
 ## Gebetszeiten
 
-Die Anzeige verwendet die Zeiten von **IGMG für Traun** (Stadt-ID 32):
+Die Anzeige verwendet die Zeiten von **IGMG für Traun** (IGMG-Stadt-ID 119000166, früher 32):
 
 https://www.igmg.org/tr/namaz-takvimi/
 

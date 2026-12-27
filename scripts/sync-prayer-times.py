@@ -8,8 +8,9 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
-CITY = 32  # Traun
-API = f'https://www.igmg.org/wp-json/igmg-gebetszeiten/v1/month?city={CITY}&lang=tr&month='
+CITY = 32  # Stable ID in our own published data; the website checks it
+IGMG_CITY = 119000166  # IGMG's ID for Traun (AT) since 2026-12-26, previously 32
+API = f'https://www.igmg.org/wp-json/igmg-gebetszeiten/v1/month?city={IGMG_CITY}&lang=tr&month='
 PAGE = 'https://www.igmg.org/tr/namaz-takvimi/'
 HIJRI_API = 'https://nv-api.com/getTimes/1480'  # IGMG has no Hijri date; only hDate is read from here
 SOURCE_KEYS = {'imsak': 'fajr', 'gunes': 'sunrise', 'ogle': 'dhuhr', 'ikindi': 'asr', 'aksam': 'maghrib', 'yatsi': 'ishaa'}
@@ -28,8 +29,9 @@ def fetch():
     rows = []
     for month in (this_month, next_month):
         source = get_json(API + month.strftime('%Y-%m'))
-        if source['city']['id'] != CITY:
-            raise ValueError('Source returned another city')
+        city = source['city']
+        if (city.get('name'), city.get('cc')) != ('Traun', 'AT'):  # IGMG may renumber its IDs
+            raise ValueError(f'Source returned another city: {city}')
         rows += [{'date': day['date'], **{key: day['times'][name] for key, name in SOURCE_KEYS.items()}} for day in source['days']]
     return {'CityInfo': {'id': str(CITY), 'name': 'Traun'}, 'Info': {'Status': 'Success'}, 'PrayerTimes': rows}
 
