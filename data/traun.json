@@ -294,7 +294,8 @@
       "ogle": "12:21",
       "ikindi": "14:37",
       "aksam": "17:03",
-      "yatsi": "18:32"
+      "yatsi": "18:32",
+      "hDate": "1448-08-21"
     },
     {
       "date": "2027-01-30",
@@ -303,7 +304,8 @@
       "ogle": "12:21",
       "ikindi": "14:39",
       "aksam": "17:05",
-      "yatsi": "18:34"
+      "yatsi": "18:34",
+      "hDate": "1448-08-22"
     },
     {
       "date": "2027-01-31",
@@ -312,7 +314,8 @@
       "ogle": "12:21",
       "ikindi": "14:40",
       "aksam": "17:06",
-      "yatsi": "18:35"
+      "yatsi": "18:35",
+      "hDate": "1448-08-23"
     },
     {
       "date": "2027-02-01",
@@ -570,7 +573,7 @@
   "_alif": {
     "sourceUrl": "https://www.igmg.org/tr/namaz-takvimi/",
     "sourceApi": "https://www.igmg.org/wp-json/igmg-gebetszeiten/v1/month?city=119000166&lang=tr&month=",
-    "fetchedAt": "2027-01-01T08:13:33.707766+00:00",
+    "fetchedAt": "2027-01-01T16:41:42.794574+00:00",
     "timeZone": "Europe/Vienna"
   }
 }
